@@ -29,6 +29,14 @@ jobs:
           set -euo pipefail
           echo -n "$P12_BASE64" | base64 -D > "$RUNNER_TEMP/cert.p12"
           echo -n "$PROFILE_BASE64" | base64 -D > "$RUNNER_TEMP/profile.mobileprovision"
+
+          P12_SIZE=$(wc -c < "$RUNNER_TEMP/cert.p12" | tr -d ' ')
+          MP_SIZE=$(wc -c < "$RUNNER_TEMP/profile.mobileprovision" | tr -d ' ')
+          echo "p12 字节数: $P12_SIZE  (期望 3221)"
+          echo "profile 字节数: $MP_SIZE  (期望 19691)"
+          echo "P12_PASSWORD 字符数: ${#P12_PASSWORD}  (期望 1)"
+          echo "p12 前 4 字节(hex): $(xxd -p -l 4 "$RUNNER_TEMP/cert.p12" 2>/dev/null || echo n/a)"
+
           mkdir -p ~/Library/MobileDevice/Provisioning\ Profiles
           cp "$RUNNER_TEMP/profile.mobileprovision" ~/Library/MobileDevice/Provisioning\ Profiles/
 
