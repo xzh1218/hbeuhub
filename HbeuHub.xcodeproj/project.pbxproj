@@ -1,0 +1,344 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0000000000000000000000C1 /* HbeuHubApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000B1 /* HbeuHubApp.swift */; };
+		0000000000000000000000C2 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000B2 /* RootView.swift */; };
+		0000000000000000000000C3 /* SiteConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000B3 /* SiteConfig.swift */; };
+		0000000000000000000000C4 /* SiteStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000B4 /* SiteStore.swift */; };
+		0000000000000000000000C5 /* ActivityView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000B5 /* ActivityView.swift */; };
+		0000000000000000000000C6 /* UserAgent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000B6 /* UserAgent.swift */; };
+		0000000000000000000000C7 /* SiteScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000B7 /* SiteScreen.swift */; };
+		0000000000000000000000C8 /* WebViewHost.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000B8 /* WebViewHost.swift */; };
+		0000000000000000000000C9 /* WebViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000B9 /* WebViewModel.swift */; };
+		0000000000000000000000CA /* ScannerBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000BC /* ScannerBridge.swift */; };
+		0000000000000000000000CB /* QRScannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000BD /* QRScannerView.swift */; };
+		0000000000000000000000CC /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000BE /* Assets.xcassets */; };
+		0000000000000000000000CD /* CredentialStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000E4 /* CredentialStore.swift */; };
+		0000000000000000000000CE /* SiteSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000E5 /* SiteSettings.swift */; };
+		0000000000000000000000CF /* CredentialSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000E6 /* CredentialSheet.swift */; };
+		0000000000000000000000E8 /* CredentialAutofill.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000E7 /* CredentialAutofill.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0000000000000000000000B1 /* HbeuHubApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HbeuHubApp.swift; sourceTree = "<group>"; };
+		0000000000000000000000B2 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		0000000000000000000000B3 /* SiteConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SiteConfig.swift; sourceTree = "<group>"; };
+		0000000000000000000000B4 /* SiteStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SiteStore.swift; sourceTree = "<group>"; };
+		0000000000000000000000B5 /* ActivityView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityView.swift; sourceTree = "<group>"; };
+		0000000000000000000000B6 /* UserAgent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserAgent.swift; sourceTree = "<group>"; };
+		0000000000000000000000B7 /* SiteScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SiteScreen.swift; sourceTree = "<group>"; };
+		0000000000000000000000B8 /* WebViewHost.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebViewHost.swift; sourceTree = "<group>"; };
+		0000000000000000000000B9 /* WebViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebViewModel.swift; sourceTree = "<group>"; };
+		0000000000000000000000BA /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		0000000000000000000000BB /* HbeuHub.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = HbeuHub.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		0000000000000000000000BC /* ScannerBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScannerBridge.swift; sourceTree = "<group>"; };
+		0000000000000000000000BD /* QRScannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QRScannerView.swift; sourceTree = "<group>"; };
+		0000000000000000000000BE /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		0000000000000000000000E4 /* CredentialStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CredentialStore.swift; sourceTree = "<group>"; };
+		0000000000000000000000E5 /* SiteSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SiteSettings.swift; sourceTree = "<group>"; };
+		0000000000000000000000E6 /* CredentialSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CredentialSheet.swift; sourceTree = "<group>"; };
+		0000000000000000000000E7 /* CredentialAutofill.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CredentialAutofill.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		0000000000000000000000E2 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0000000000000000000000A1 = {
+			isa = PBXGroup;
+			children = (
+				0000000000000000000000A2 /* HbeuHub */,
+				0000000000000000000000A6 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		0000000000000000000000A2 /* HbeuHub */ = {
+			isa = PBXGroup;
+			children = (
+				0000000000000000000000A3 /* App */,
+				0000000000000000000000A7 /* Model */,
+				0000000000000000000000A4 /* Web */,
+				0000000000000000000000A5 /* Support */,
+				0000000000000000000000BE /* Assets.xcassets */,
+				0000000000000000000000BA /* Info.plist */,
+			);
+			path = HbeuHub;
+			sourceTree = "<group>";
+		};
+		0000000000000000000000A3 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				0000000000000000000000B1 /* HbeuHubApp.swift */,
+				0000000000000000000000B2 /* RootView.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		0000000000000000000000A4 /* Web */ = {
+			isa = PBXGroup;
+			children = (
+				0000000000000000000000B9 /* WebViewModel.swift */,
+				0000000000000000000000B8 /* WebViewHost.swift */,
+				0000000000000000000000B7 /* SiteScreen.swift */,
+				0000000000000000000000BC /* ScannerBridge.swift */,
+				0000000000000000000000BD /* QRScannerView.swift */,
+				0000000000000000000000E7 /* CredentialAutofill.swift */,
+			);
+			path = Web;
+			sourceTree = "<group>";
+		};
+		0000000000000000000000A5 /* Support */ = {
+			isa = PBXGroup;
+			children = (
+				0000000000000000000000B5 /* ActivityView.swift */,
+				0000000000000000000000B6 /* UserAgent.swift */,
+				0000000000000000000000E4 /* CredentialStore.swift */,
+				0000000000000000000000E5 /* SiteSettings.swift */,
+				0000000000000000000000E6 /* CredentialSheet.swift */,
+			);
+			path = Support;
+			sourceTree = "<group>";
+		};
+		0000000000000000000000A7 /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				0000000000000000000000B3 /* SiteConfig.swift */,
+				0000000000000000000000B4 /* SiteStore.swift */,
+			);
+			path = Model;
+			sourceTree = "<group>";
+		};
+		0000000000000000000000A6 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				0000000000000000000000BB /* HbeuHub.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		0000000000000000000000D1 /* HbeuHub */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0000000000000000000000F1 /* Build configuration list for PBXNativeTarget "HbeuHub" */;
+			buildPhases = (
+				0000000000000000000000E1 /* Sources */,
+				0000000000000000000000E2 /* Frameworks */,
+				0000000000000000000000E3 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = HbeuHub;
+			productName = HbeuHub;
+			productReference = 0000000000000000000000BB /* HbeuHub.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		0000000000000000000000D0 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					0000000000000000000000D1 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+				};
+			};
+			buildConfigurationList = 0000000000000000000000F0 /* Build configuration list for PBXProject "HbeuHub" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				"zh-Hans",
+				Base,
+			);
+			mainGroup = 0000000000000000000000A1;
+			productRefGroup = 0000000000000000000000A6 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				0000000000000000000000D1 /* HbeuHub */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		0000000000000000000000E3 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0000000000000000000000CC /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		0000000000000000000000E1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0000000000000000000000C1 /* HbeuHubApp.swift in Sources */,
+				0000000000000000000000C2 /* RootView.swift in Sources */,
+				0000000000000000000000C3 /* SiteConfig.swift in Sources */,
+				0000000000000000000000C4 /* SiteStore.swift in Sources */,
+				0000000000000000000000C5 /* ActivityView.swift in Sources */,
+				0000000000000000000000C6 /* UserAgent.swift in Sources */,
+				0000000000000000000000C7 /* SiteScreen.swift in Sources */,
+				0000000000000000000000C8 /* WebViewHost.swift in Sources */,
+				0000000000000000000000C9 /* WebViewModel.swift in Sources */,
+				0000000000000000000000CA /* ScannerBridge.swift in Sources */,
+				0000000000000000000000CB /* QRScannerView.swift in Sources */,
+				0000000000000000000000CD /* CredentialStore.swift in Sources */,
+				0000000000000000000000CE /* SiteSettings.swift in Sources */,
+				0000000000000000000000CF /* CredentialSheet.swift in Sources */,
+				0000000000000000000000E8 /* CredentialAutofill.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		0000000000000000000000F2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		0000000000000000000000F3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		0000000000000000000000F4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = HbeuHub/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.hbeuhub.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		0000000000000000000000F5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = HbeuHub/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.hbeuhub.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0000000000000000000000F0 /* Build configuration list for PBXProject "HbeuHub" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0000000000000000000000F2 /* Debug */,
+				0000000000000000000000F3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		0000000000000000000000F1 /* Build configuration list for PBXNativeTarget "HbeuHub" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0000000000000000000000F4 /* Debug */,
+				0000000000000000000000F5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 0000000000000000000000D0 /* Project object */;
+}

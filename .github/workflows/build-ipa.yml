@@ -1,0 +1,50 @@
+name: build-ipa
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 环境
+        run: |
+          xcodebuild -version
+          xcode-select -p
+
+      - name: 编译未签名 .app
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -project HbeuHub.xcodeproj \
+            -scheme HbeuHub \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: 打包成 ipa
+        run: |
+          APP_PATH="build/Build/Products/Release-iphoneos/HbeuHub.app"
+          test -d "$APP_PATH"
+          mkdir -p build/ipa/Payload
+          cp -R "$APP_PATH" build/ipa/Payload/
+          cd build/ipa
+          zip -qry ../HbeuHub-unsigned.ipa Payload
+          cd ../..
+          ls -lh build/HbeuHub-unsigned.ipa
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HbeuHub-unsigned-ipa
+          path: build/HbeuHub-unsigned.ipa
+          if-no-files-found: error
