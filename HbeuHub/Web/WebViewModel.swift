@@ -34,6 +34,8 @@ final class WebViewModel: NSObject, ObservableObject {
     @Published var downloadedFile: URL?
     /// 非 nil 时弹全屏扫码。
     @Published var scanRequest: ScanRequest?
+    /// 首帧是否已经画出来过。骨架屏靠它决定什么时候让位。
+    @Published var hasFinishedFirstLoad = false
 
     private var observations: [NSKeyValueObservation] = []
     private var hasStarted = false
@@ -148,6 +150,7 @@ final class WebViewModel: NSObject, ObservableObject {
         store.removeData(ofTypes: types, modifiedSince: .distantPast) { [weak self] in
             DispatchQueue.main.async {
                 self?.hasStarted = false
+                self?.hasFinishedFirstLoad = false
                 self?.goHome()
                 completion?()
             }
@@ -338,6 +341,7 @@ extension WebViewModel: WKNavigationDelegate {
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
         errorMessage = nil
         endRefreshing()
+        hasFinishedFirstLoad = true
         fillSavedCredential()
     }
 

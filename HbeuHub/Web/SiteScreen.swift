@@ -23,77 +23,106 @@ struct SiteScreen: View {
     @State private var showURLAlert = false
     @State private var urlDraft = ""
 
+    private var tint: Color { model.site.tint }
+
+    /// 骨架只在「首帧还没出来且没报错」时露脸。
+    private var showsSkeleton: Bool {
+        !model.hasFinishedFirstLoad && model.errorMessage == nil
+    }
+
+    /// 二次导航（点链接、刷新）才用细进度条，首屏交给骨架。
+    private var showsProgressBar: Bool {
+        model.isLoading && model.hasFinishedFirstLoad && model.errorMessage == nil
+    }
+
     var body: some View {
         NavigationStack {
-            WebViewHost(webView: model.webView)
-                .overlay(alignment: .top) {
-                    if model.isLoading {
-                        ProgressLine(progress: model.progress)
-                    }
+            ZStack {
+                WebViewHost(webView: model.webView)
+                    .opacity(model.hasFinishedFirstLoad ? 1 : 0)
+                    .accessibilityHidden(!model.hasFinishedFirstLoad)
+
+                if showsSkeleton {
+                    SiteSkeleton(site: model.site)
+                        .transition(.opacity)
                 }
-                .overlay {
-                    if let message = model.errorMessage {
-                        ErrorCard(message: message) {
-                            model.reload()
-                        }
+
+                if let message = model.errorMessage {
+                    SiteUnavailableView(site: model.site, message: message) {
+                        model.reload()
                     }
+                    .transition(.opacity.combined(with: .scale(scale: 0.96)))
                 }
-                .navigationTitle(model.site.title)
-                .navigationBarTitleDisplayMode(.inline)
-                .toolbar { toolbarContent }
-                .sheet(item: $activeSheet) { sheet in
-                    switch sheet {
-                    case .share(let url):
-                        ActivityView(items: [url])
-                    case .credential:
-                        CredentialSheet(site: model.site)
-                    }
+            }
+            .animation(Motion.state, value: model.hasFinishedFirstLoad)
+            .animation(Motion.state, value: model.errorMessage)
+            .sensoryFeedback(.error, trigger: model.errorMessage)
+            .overlay(alignment: .top) {
+                if showsProgressBar {
+                    SiteProgressBar(progress: model.progress, tint: tint)
+                        .transition(.opacity)
                 }
-                .fullScreenCover(item: $model.scanRequest) { request in
-                    QRScannerView(
-                        onResult: { text in
-                            defer { model.scanRequest = nil }
-                            guard request.kind != "manual" else {
-                                if let url = URL(string: text), url.scheme?.hasPrefix("http") == true {
-                                    model.open(url)
-                                }
-                                return
+            }
+            .navigationTitle(model.site.title)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbarTitleMenu {
+                Button("回到首页", systemImage: "house") { model.goHome() }
+            }
+            .toolbar { toolbarContent }
+            .sheet(item: $activeSheet) { sheet in
+                switch sheet {
+                case .share(let url):
+                    ActivityView(items: [url])
+                case .credential:
+                    CredentialSheet(site: model.site)
+                }
+            }
+            .fullScreenCover(item: $model.scanRequest) { request in
+                QRScannerView(
+                    onResult: { text in
+                        defer { model.scanRequest = nil }
+                        guard request.kind != "manual" else {
+                            if let url = URL(string: text), url.scheme?.hasPrefix("http") == true {
+                                model.open(url)
                             }
-                            model.finishScan(id: request.id, text: text)
-                        },
-                        onCancel: {
-                            if request.kind != "manual" {
-                                model.finishScan(id: request.id, text: nil)
-                            }
-                            model.scanRequest = nil
+                            return
                         }
-                    )
-                }
-                .confirmationDialog("清除「\(model.site.title)」的登录和缓存？",
-                                    isPresented: $showClearConfirm,
-                                    titleVisibility: .visible) {
-                    Button("清除并回到首页", role: .destructive) {
-                        model.clearSiteData()
+                        model.finishScan(id: request.id, text: text)
+                    },
+                    onCancel: {
+                        if request.kind != "manual" {
+                            model.finishScan(id: request.id, text: nil)
+                        }
+                        model.scanRequest = nil
                     }
-                    Button("取消", role: .cancel) {}
-                } message: {
-                    Text("只清这个入口的数据，另外两个入口不受影响。存好的账号密码不会被删。")
+                )
+            }
+            .confirmationDialog("清除「\(model.site.title)」的登录和缓存？",
+                                isPresented: $showClearConfirm,
+                                titleVisibility: .visible) {
+                Button("清除并回到首页", role: .destructive) {
+                    model.clearSiteData()
                 }
-                .alert("服务器地址", isPresented: $showURLAlert) {
-                    TextField("https://", text: $urlDraft)
-                    Button("保存") {
-                        SiteSettings.setOverrideURL(urlDraft, for: model.site.id)
-                        model.goHome()
-                    }
-                    Button("恢复默认", role: .destructive) {
-                        SiteSettings.setOverrideURL(nil, for: model.site.id)
-                        model.goHome()
-                    }
-                    Button("取消", role: .cancel) {}
-                } message: {
-                    Text(addressNote)
+                Button("取消", role: .cancel) {}
+            } message: {
+                Text("只清这个入口的数据，另外两个入口不受影响。存好的账号密码不会被删。")
+            }
+            .alert("服务器地址", isPresented: $showURLAlert) {
+                TextField("https://", text: $urlDraft)
+                Button("保存") {
+                    SiteSettings.setOverrideURL(urlDraft, for: model.site.id)
+                    model.goHome()
                 }
+                Button("恢复默认", role: .destructive) {
+                    SiteSettings.setOverrideURL(nil, for: model.site.id)
+                    model.goHome()
+                }
+                Button("取消", role: .cancel) {}
+            } message: {
+                Text(addressNote)
+            }
         }
+        .tint(tint)
         .onAppear { model.loadIfNeeded() }
         .onChange(of: model.downloadedFile) { _, newValue in
             guard let newValue else { return }
@@ -120,6 +149,7 @@ struct SiteScreen: View {
                 Image(systemName: "chevron.backward")
             }
             .disabled(!model.canGoBack)
+            .accessibilityLabel("后退")
         }
 
         ToolbarItem(placement: .topBarTrailing) {
@@ -128,86 +158,53 @@ struct SiteScreen: View {
             } label: {
                 Image(systemName: "arrow.clockwise")
             }
+            .accessibilityLabel("刷新")
         }
 
         ToolbarItem(placement: .topBarTrailing) {
             Menu {
-                Button("回到首页", systemImage: "house") { model.goHome() }
-
-                Button("扫一扫", systemImage: "qrcode.viewfinder") {
-                    model.scanRequest = ScanRequest(id: "manual", kind: "manual")
-                }
-
-                Button("服务器地址", systemImage: "link") {
-                    urlDraft = model.site.startURL.absoluteString
-                    showURLAlert = true
-                }
-
-                if model.site.supportsCredentialAutofill {
-                    Button(credentialLabel, systemImage: "person.badge.key") {
-                        activeSheet = .credential
+                Section {
+                    Button("回到首页", systemImage: "house") { model.goHome() }
+                    Button("扫一扫", systemImage: "qrcode.viewfinder") {
+                        model.scanRequest = ScanRequest(id: "manual", kind: "manual")
                     }
                 }
 
-                Divider()
+                Section("本站设置") {
+                    Button("服务器地址", systemImage: "link") {
+                        urlDraft = model.site.startURL.absoluteString
+                        showURLAlert = true
+                    }
+                    if model.site.supportsCredentialAutofill {
+                        Button(credentialLabel, systemImage: "person.badge.key") {
+                            activeSheet = .credential
+                        }
+                    }
+                }
 
                 if let url = model.webView.url, url.scheme?.hasPrefix("http") == true {
-                    Button("用 Safari 打开", systemImage: "safari") {
-                        UIApplication.shared.open(url)
-                    }
-                    Button("分享链接", systemImage: "square.and.arrow.up") {
-                        activeSheet = .share(url)
-                    }
-                    Button("复制链接", systemImage: "doc.on.doc") {
-                        UIPasteboard.general.url = url
+                    Section {
+                        Button("用 Safari 打开", systemImage: "safari") {
+                            UIApplication.shared.open(url)
+                        }
+                        Button("分享链接", systemImage: "square.and.arrow.up") {
+                            activeSheet = .share(url)
+                        }
+                        Button("复制链接", systemImage: "doc.on.doc") {
+                            UIPasteboard.general.url = url
+                        }
                     }
                 }
 
-                Divider()
-
-                Button("清除本站数据", systemImage: "trash", role: .destructive) {
-                    showClearConfirm = true
+                Section {
+                    Button("清除本站数据", systemImage: "trash", role: .destructive) {
+                        showClearConfirm = true
+                    }
                 }
             } label: {
                 Image(systemName: "ellipsis.circle")
             }
+            .accessibilityLabel("更多操作")
         }
-    }
-}
-
-private struct ProgressLine: View {
-    let progress: Double
-
-    var body: some View {
-        GeometryReader { geo in
-            Rectangle()
-                .fill(Color.accentColor)
-                .frame(width: geo.size.width * max(0.02, min(progress, 1)), height: 2)
-                .animation(.easeOut(duration: 0.2), value: progress)
-        }
-        .frame(height: 2)
-        .allowsHitTesting(false)
-    }
-}
-
-private struct ErrorCard: View {
-    let message: String
-    let retry: () -> Void
-
-    var body: some View {
-        VStack(spacing: 14) {
-            Image(systemName: "wifi.exclamationmark")
-                .font(.system(size: 34, weight: .light))
-                .foregroundStyle(.secondary)
-            Text(message)
-                .font(.subheadline)
-                .multilineTextAlignment(.center)
-                .foregroundStyle(.secondary)
-            Button("重试", action: retry)
-                .buttonStyle(.borderedProminent)
-        }
-        .padding(24)
-        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
-        .padding(32)
     }
 }

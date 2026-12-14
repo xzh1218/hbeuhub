@@ -23,6 +23,7 @@
 		0000000000000000000000CE /* SiteSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000E5 /* SiteSettings.swift */; };
 		0000000000000000000000CF /* CredentialSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000E6 /* CredentialSheet.swift */; };
 		0000000000000000000000E8 /* CredentialAutofill.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000E7 /* CredentialAutofill.swift */; };
+		0000000000000000000000EA /* DesignSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000E9 /* DesignSystem.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -44,6 +45,7 @@
 		0000000000000000000000E5 /* SiteSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SiteSettings.swift; sourceTree = "<group>"; };
 		0000000000000000000000E6 /* CredentialSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CredentialSheet.swift; sourceTree = "<group>"; };
 		0000000000000000000000E7 /* CredentialAutofill.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CredentialAutofill.swift; sourceTree = "<group>"; };
+		0000000000000000000000E9 /* DesignSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -72,10 +74,19 @@
 				0000000000000000000000A7 /* Model */,
 				0000000000000000000000A4 /* Web */,
 				0000000000000000000000A5 /* Support */,
+				0000000000000000000000EB /* UI */,
 				0000000000000000000000BE /* Assets.xcassets */,
 				0000000000000000000000BA /* Info.plist */,
 			);
 			path = HbeuHub;
+			sourceTree = "<group>";
+		};
+		0000000000000000000000EB /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				0000000000000000000000E9 /* DesignSystem.swift */,
+			);
+			path = UI;
 			sourceTree = "<group>";
 		};
 		0000000000000000000000A3 /* App */ = {
@@ -213,6 +224,7 @@
 				0000000000000000000000CE /* SiteSettings.swift in Sources */,
 				0000000000000000000000CF /* CredentialSheet.swift in Sources */,
 				0000000000000000000000E8 /* CredentialAutofill.swift in Sources */,
+				0000000000000000000000EA /* DesignSystem.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
