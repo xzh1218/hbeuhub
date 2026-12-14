@@ -45,39 +45,72 @@ extension SiteConfig {
     var tint: Color { Color(hex: accentHex) }
 }
 
+extension View {
+    /// 玻璃表面。iOS 26 起用真 Liquid Glass，更低的系统退到 regularMaterial。
+    /// 用 `@ViewBuilder` 而不是条件返回 AnyView，避免类型擦除带来的渲染开销。
+    @ViewBuilder
+    func glassSurface(cornerRadius: CGFloat, tint: Color? = nil) -> some View {
+        if #available(iOS 26.0, *) {
+            let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+            if let tint {
+                self.glassEffect(.regular.tint(tint.opacity(0.22)), in: shape)
+            } else {
+                self.glassEffect(.regular, in: shape)
+            }
+        } else {
+            self.background(
+                .regularMaterial,
+                in: RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+            )
+        }
+    }
+}
+
 /// 首屏骨架：网页首帧到达之前盖在 WebView 上，避免一片白。
+/// 底色是站点主色的淡渐变，中间一块玻璃卡片浮在上面——iOS 26 上就是真正的 Liquid Glass。
 struct SiteSkeleton: View {
     let site: SiteConfig
 
     var body: some View {
-        VStack(spacing: Layout.gapM) {
-            Image(systemName: site.symbol)
-                .font(.system(size: 46, weight: .light))
-                .foregroundStyle(site.tint.gradient)
-                .symbolEffect(.pulse.byLayer, options: .repeating)
-                .accessibilityHidden(true)
+        ZStack {
+            LinearGradient(
+                colors: [site.tint.opacity(0.18), site.tint.opacity(0.03)],
+                startPoint: .topLeading,
+                endPoint: .bottomTrailing
+            )
+            .ignoresSafeArea()
 
-            VStack(spacing: Layout.gapXS) {
-                Text(site.title)
-                    .font(.headline)
-                    .foregroundStyle(.primary)
-                Text(site.blurb)
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
+            VStack(spacing: Layout.gapM) {
+                Image(systemName: site.symbol)
+                    .font(.system(size: 44, weight: .light))
+                    .foregroundStyle(site.tint)
+                    .symbolEffect(.pulse.byLayer, options: .repeating)
+                    .accessibilityHidden(true)
+
+                VStack(spacing: Layout.gapXS) {
+                    Text(site.title)
+                        .font(.headline)
+                        .foregroundStyle(.primary)
+                    Text(site.blurb)
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
+
+                ProgressView()
+                    .controlSize(.regular)
+                    .padding(.top, Layout.gapS)
             }
-
-            ProgressView()
-                .controlSize(.regular)
-                .padding(.top, Layout.gapS)
+            .padding(.vertical, Layout.gapXL)
+            .padding(.horizontal, 44)
+            .glassSurface(cornerRadius: Layout.cornerL, tint: site.tint)
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(.background)
         .accessibilityElement(children: .combine)
         .accessibilityLabel("正在打开\(site.title)")
     }
 }
 
-/// 打不开时的界面。用系统的 ContentUnavailableView，跟 iOS 自带 App 的空状态保持一致。
+/// 打不开时的界面。用系统的 ContentUnavailableView，外面套一层玻璃板，
+/// 这样它浮在 WebView 上不会和页面内容糊在一起。
 struct SiteUnavailableView: View {
     let site: SiteConfig
     let message: String
@@ -95,6 +128,10 @@ struct SiteUnavailableView: View {
                 .tint(site.tint)
                 .controlSize(.large)
         }
+        .padding(.horizontal, Layout.gapM)
+        .padding(.vertical, Layout.gapS)
+        .glassSurface(cornerRadius: Layout.cornerL)
+        .padding(Layout.gapL)
     }
 }
 
