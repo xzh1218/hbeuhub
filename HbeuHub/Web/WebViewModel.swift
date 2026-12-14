@@ -107,10 +107,28 @@ final class WebViewModel: NSObject, ObservableObject {
     // MARK: - 对外操作
 
     /// 首屏懒加载：切到该 Tab 才真正发请求，启动快。
+    /// 先把本地存档的 cookie 恢复回 HTTPCookieStore，再发第一次请求，否则首帧不带登录态。
     func loadIfNeeded() {
         guard !hasStarted else { return }
         hasStarted = true
-        goHome()
+        restoreArchivedCookies { [weak self] in
+            self?.goHome()
+        }
+    }
+
+    private func restoreArchivedCookies(completion: @escaping () -> Void) {
+        let archived = CookieArchive.load(for: site.id)
+        guard !archived.isEmpty else {
+            completion()
+            return
+        }
+        let store = webView.configuration.websiteDataStore.httpCookieStore
+        let group = DispatchGroup()
+        for cookie in archived {
+            group.enter()
+            store.setCookie(cookie) { group.leave() }
+        }
+        group.notify(queue: .main) { completion() }
     }
 
     func goHome() {
@@ -162,6 +180,7 @@ final class WebViewModel: NSObject, ObservableObject {
             DispatchQueue.main.async {
                 self?.hasStarted = false
                 self?.hasFinishedFirstLoad = false
+                CookieArchive.clear(for: site.id)
                 self?.goHome()
                 completion?()
             }
@@ -186,6 +205,7 @@ final class WebViewModel: NSObject, ObservableObject {
         let store = webView.configuration.websiteDataStore.httpCookieStore
         let expiry = Date().addingTimeInterval(60 * 60 * 24 * 14)
         let fallbackHost = webView.url?.host
+        let siteID = site.id
         store.getAllCookies { cookies in
             for cookie in cookies where cookie.expiresDate == nil {
                 var props = cookie.properties ?? [:]
@@ -203,6 +223,8 @@ final class WebViewModel: NSObject, ObservableObject {
                           cookie.name, cookie.domain)
                 }
             }
+            // WebKit 不保证把 setCookie 的结果写盘，本地再存一份兜底
+            CookieArchive.save(cookies, for: siteID)
         }
     }
 

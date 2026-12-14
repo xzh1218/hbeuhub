@@ -1,4 +1,4 @@
-// !$*UTF8*$!
+﻿// !$*UTF8*$!
 {
 	archiveVersion = 1;
 	classes = {
@@ -25,6 +25,7 @@
 		0000000000000000000000E8 /* CredentialAutofill.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000E7 /* CredentialAutofill.swift */; };
 		0000000000000000000000EA /* DesignSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000E9 /* DesignSystem.swift */; };
 		0000000000000000000000ED /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000EC /* AppDelegate.swift */; };
+		0000000000000000000000EF /* CookieArchive.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000EE /* CookieArchive.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -48,6 +49,7 @@
 		0000000000000000000000E7 /* CredentialAutofill.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CredentialAutofill.swift; sourceTree = "<group>"; };
 		0000000000000000000000E9 /* DesignSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem.swift; sourceTree = "<group>"; };
 		0000000000000000000000EC /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		0000000000000000000000EE /* CookieArchive.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CookieArchive.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -122,6 +124,7 @@
 				0000000000000000000000E4 /* CredentialStore.swift */,
 				0000000000000000000000E5 /* SiteSettings.swift */,
 				0000000000000000000000E6 /* CredentialSheet.swift */,
+				0000000000000000000000EE /* CookieArchive.swift */,
 			);
 			path = Support;
 			sourceTree = "<group>";
@@ -229,6 +232,7 @@
 				0000000000000000000000E8 /* CredentialAutofill.swift in Sources */,
 				0000000000000000000000EA /* DesignSystem.swift in Sources */,
 				0000000000000000000000ED /* AppDelegate.swift in Sources */,
+				0000000000000000000000EF /* CookieArchive.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
