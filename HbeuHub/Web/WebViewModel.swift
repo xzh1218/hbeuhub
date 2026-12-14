@@ -176,11 +176,12 @@ final class WebViewModel: NSObject, ObservableObject {
     func clearSiteData(completion: (() -> Void)? = nil) {
         let store = webView.configuration.websiteDataStore
         let types = WKWebsiteDataStore.allWebsiteDataTypes()
+        let siteID = site.id
         store.removeData(ofTypes: types, modifiedSince: .distantPast) { [weak self] in
             DispatchQueue.main.async {
                 self?.hasStarted = false
                 self?.hasFinishedFirstLoad = false
-                CookieArchive.clear(for: site.id)
+                CookieArchive.clear(for: siteID)
                 self?.goHome()
                 completion?()
             }
