@@ -93,6 +93,15 @@ final class WebViewModel: NSObject, ObservableObject {
         }
 
         observe()
+
+        // 退出前台之前把 session cookie 固化成持久 cookie，否则进程一结束登录态就没了。
+        NotificationCenter.default.addObserver(
+            forName: UIApplication.didEnterBackgroundNotification,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            self?.persistSessionCookies()
+        }
     }
 
     // MARK: - 对外操作
@@ -163,6 +172,24 @@ final class WebViewModel: NSObject, ObservableObject {
     func finishScan(id: String, text: String?) {
         let script = ScannerBridge.deliveryScript(id: id, text: text)
         webView.evaluateJavaScript(script, completionHandler: nil)
+    }
+
+    /// 正方下发的 JSESSIONID 没有 Expires，是 session cookie。
+    /// WKWebsiteDataStore 只会把带过期时间的 cookie 写进 Cookies.binarycookies，
+    /// 所以这里读出来补一个过期时间再写回去，冷启动还能带上登录态。
+    /// 有效期只是本地占位，服务端会话该超时还会超时。
+    func persistSessionCookies() {
+        let store = webView.configuration.websiteDataStore.httpCookieStore
+        let expiry = Date().addingTimeInterval(60 * 60 * 24 * 14)
+        store.getAllCookies { cookies in
+            for cookie in cookies where cookie.expiresDate == nil {
+                guard var props = cookie.properties else { continue }
+                props[.expires] = expiry
+                if let persistent = HTTPCookie(properties: props) {
+                    store.setCookie(persistent, completionHandler: nil)
+                }
+            }
+        }
     }
 
     /// 有存好的凭据就填进登录页。页面不是登录页的话脚本自己会退出。
@@ -345,6 +372,8 @@ extension WebViewModel: WKNavigationDelegate {
         endRefreshing()
         hasFinishedFirstLoad = true
         fillSavedCredential()
+        // 登录成功那一刻就把会话 cookie 固化，别等进后台
+        persistSessionCookies()
     }
 
     func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
