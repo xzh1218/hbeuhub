@@ -177,16 +177,30 @@ final class WebViewModel: NSObject, ObservableObject {
     /// 正方下发的 JSESSIONID 没有 Expires，是 session cookie。
     /// WKWebsiteDataStore 只会把带过期时间的 cookie 写进 Cookies.binarycookies，
     /// 所以这里读出来补一个过期时间再写回去，冷启动还能带上登录态。
+    ///
+    /// 坑：响应头里只有 `Path=/jwglxt; HttpOnly`，没有 `Domain`，属于 host-only cookie。
+    /// 这种 cookie 的 `properties` 里没有 domain，直接拿去重建 `HTTPCookie` 会返回 nil，
+    /// setCookie 静默失败——washpayer 那边 cookie 带 Domain 所以能过，正方就过不去。
     /// 有效期只是本地占位，服务端会话该超时还会超时。
     func persistSessionCookies() {
         let store = webView.configuration.websiteDataStore.httpCookieStore
         let expiry = Date().addingTimeInterval(60 * 60 * 24 * 14)
+        let fallbackHost = webView.url?.host
         store.getAllCookies { cookies in
             for cookie in cookies where cookie.expiresDate == nil {
-                guard var props = cookie.properties else { continue }
+                var props = cookie.properties ?? [:]
+                let existingDomain = (props[.domain] as? String) ?? ""
+                if existingDomain.isEmpty {
+                    let host = cookie.domain.isEmpty ? (fallbackHost ?? "") : cookie.domain
+                    guard !host.isEmpty else { continue }
+                    props[.domain] = host
+                }
                 props[.expires] = expiry
                 if let persistent = HTTPCookie(properties: props) {
                     store.setCookie(persistent, completionHandler: nil)
+                } else {
+                    NSLog("[HbeuHub] cookie 持久化失败 name=%@ domain=%@",
+                          cookie.name, cookie.domain)
                 }
             }
         }
