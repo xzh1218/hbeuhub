@@ -2,6 +2,7 @@ import SwiftUI
 
 struct RootView: View {
     @EnvironmentObject private var store: SiteStore
+    @ObservedObject private var router = DeepLinkRouter.shared
     @State private var selection: String = SiteConfig.all.first?.id ?? "wash"
     @State private var appeared = false
 
@@ -26,6 +27,11 @@ struct RootView: View {
             if let target = store.route(url) {
                 withAnimation(Motion.page) { selection = target }
             }
+        }
+        .onChange(of: router.pendingSite) { _, site in
+            guard let site else { return }
+            withAnimation(Motion.page) { selection = site }
+            router.pendingSite = nil
         }
     }
 

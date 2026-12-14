@@ -79,6 +79,7 @@ struct SiteScreen: View {
             }
             .fullScreenCover(item: $model.scanRequest) { request in
                 QRScannerView(
+                    tint: tint,
                     onResult: { text in
                         defer { model.scanRequest = nil }
                         guard request.kind != "manual" else {

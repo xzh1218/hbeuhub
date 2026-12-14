@@ -51,6 +51,50 @@
 		<string>arm64</string>
 	</array>
 
+	<!-- 长按桌面图标直达 -->
+	<key>UIApplicationShortcutItems</key>
+	<array>
+		<dict>
+			<key>UIApplicationShortcutItemType</key>
+			<string>com.hbeuhub.shortcut</string>
+			<key>UIApplicationShortcutItemTitle</key>
+			<string>教务系统</string>
+			<key>UIApplicationShortcutItemIconSymbolName</key>
+			<string>graduationcap.fill</string>
+			<key>UIApplicationShortcutItemUserInfo</key>
+			<dict>
+				<key>site</key>
+				<string>jwglxt</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>UIApplicationShortcutItemType</key>
+			<string>com.hbeuhub.shortcut</string>
+			<key>UIApplicationShortcutItemTitle</key>
+			<string>洗衣房</string>
+			<key>UIApplicationShortcutItemIconSymbolName</key>
+			<string>washer.fill</string>
+			<key>UIApplicationShortcutItemUserInfo</key>
+			<dict>
+				<key>site</key>
+				<string>wash</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>UIApplicationShortcutItemType</key>
+			<string>com.hbeuhub.shortcut</string>
+			<key>UIApplicationShortcutItemTitle</key>
+			<string>校园服务</string>
+			<key>UIApplicationShortcutItemIconSymbolName</key>
+			<string>building.columns.fill</string>
+			<key>UIApplicationShortcutItemUserInfo</key>
+			<dict>
+				<key>site</key>
+				<string>plat</string>
+			</dict>
+		</dict>
+	</array>
+
 	<key>NSCameraUsageDescription</key>
 	<string>扫描洗衣机设备二维码，以及洗衣房、教学楼的二维码。</string>
 

@@ -84,6 +84,8 @@ final class WebViewModel: NSObject, ObservableObject {
         webView.scrollView.contentInsetAdjustmentBehavior = .never
         webView.isOpaque = false
         webView.backgroundColor = .systemBackground
+        // 页面内容之外的留白（回弹区、短页面下方）跟着系统走，深色模式下不会闪白。
+        webView.underPageBackgroundColor = .systemBackground
         webView.scrollView.backgroundColor = .systemBackground
         webView.allowsLinkPreview = true
         if let ua = site.userAgent {

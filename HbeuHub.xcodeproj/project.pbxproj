@@ -24,6 +24,7 @@
 		0000000000000000000000CF /* CredentialSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000E6 /* CredentialSheet.swift */; };
 		0000000000000000000000E8 /* CredentialAutofill.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000E7 /* CredentialAutofill.swift */; };
 		0000000000000000000000EA /* DesignSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000E9 /* DesignSystem.swift */; };
+		0000000000000000000000ED /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000EC /* AppDelegate.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -46,6 +47,7 @@
 		0000000000000000000000E6 /* CredentialSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CredentialSheet.swift; sourceTree = "<group>"; };
 		0000000000000000000000E7 /* CredentialAutofill.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CredentialAutofill.swift; sourceTree = "<group>"; };
 		0000000000000000000000E9 /* DesignSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem.swift; sourceTree = "<group>"; };
+		0000000000000000000000EC /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -94,6 +96,7 @@
 			children = (
 				0000000000000000000000B1 /* HbeuHubApp.swift */,
 				0000000000000000000000B2 /* RootView.swift */,
+				0000000000000000000000EC /* AppDelegate.swift */,
 			);
 			path = App;
 			sourceTree = "<group>";
@@ -225,6 +228,7 @@
 				0000000000000000000000CF /* CredentialSheet.swift in Sources */,
 				0000000000000000000000E8 /* CredentialAutofill.swift in Sources */,
 				0000000000000000000000EA /* DesignSystem.swift in Sources */,
+				0000000000000000000000ED /* AppDelegate.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
