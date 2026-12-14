@@ -15,6 +15,10 @@ enum Layout {
 
     /// 导航栏下的加载条高度。2pt 是 iOS 里进度指示的常见厚度。
     static let progressBarHeight: CGFloat = 2
+
+    /// 网页内容底部让出的高度，避免 H5 自己的底栏贴在浮动 Tab bar 上。
+    /// iOS 26 的 Tab bar 是浮动的，自带视觉边距，这里补一段让层次分开。
+    static let tabBarReserve: CGFloat = 14
 }
 
 enum Motion {

@@ -39,6 +39,7 @@ struct SiteScreen: View {
         NavigationStack {
             ZStack {
                 WebViewHost(webView: model.webView)
+                    .padding(.bottom, Layout.tabBarReserve)
                     .opacity(model.hasFinishedFirstLoad ? 1 : 0)
                     .accessibilityHidden(!model.hasFinishedFirstLoad)
 
